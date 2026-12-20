@@ -34,7 +34,9 @@ Following `nixpkgs` is optional but recommended: the CPython and every Python de
 
 **The version upstream releases, unpatched.** The pin tracks PyPI and the recipe applies no patches.
 
-**Dependency floors not enforced.** Upstream declares lower bounds on its eight dependencies; nixpkgs resolves them however its own channels choose, and the CLI works across that range, so the build skips the runtime-dependency check that would otherwise compare the two. A package set older than what upstream released against fails in use rather than at build time.
+**Dependency floors not enforced.** Upstream declares lower bounds on its dependencies; nixpkgs resolves them however its own channels choose, and the build skips the runtime-dependency check that would otherwise compare the two.
+
+**Video conversion needs FFmpeg.** The package does not provide `ffmpeg` or `ffprobe`; video conversion, FLAC extraction, and codec inspection require them on `PATH`.
 
 **State outside the package.** tiddl keeps its config and its Tidal auth token in `~/.tiddl`, or in `$TIDDL_PATH` when that is set, and creates that directory when the CLI starts. Downloads default to `~/Music/tiddl`. Nothing is written inside the package output, so a consumer that runs tiddl as another user or in a container supplies a writable home directory or an explicit `TIDDL_PATH`, and its own credentials.
 
