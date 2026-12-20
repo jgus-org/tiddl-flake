@@ -7,7 +7,7 @@ A Nix flake that provides [tiddl](https://github.com/oskvr37/tiddl), a command-l
 - `packages.<system>.tiddl` — the tiddl package. `bin/tiddl` is the CLI and `meta.mainProgram` is `tiddl`.
 - `packages.<system>.default` — the same derivation.
 - `packages.<system>.update-version`, `packages.<system>.update-branches` — maintenance outputs that move the pin. Neither is needed to consume the flake.
-- `checks.<system>.formatting`, `formatter` — this repository's own files.
+- `checks.<system>.formatting`, `formatter.<system>` — this repository's own files.
 
 There are no overlays, `nixosModules`, devShells or apps: nothing here installs a service.
 
@@ -34,7 +34,7 @@ Following `nixpkgs` is optional but recommended: the CPython and every Python de
 
 **The version upstream releases, unpatched.** The pin tracks PyPI and the recipe applies no patches.
 
-**Dependency floors not enforced.** Upstream declares lower bounds on its dependencies; nixpkgs resolves them however its own channels choose, and the build skips the runtime-dependency check that would otherwise compare the two.
+**Dependency floors not enforced.** Upstream declares lower bounds on its eight dependencies; nixpkgs resolves them however its own channels choose, and the CLI works across that range, so the build skips the runtime-dependency check that would otherwise compare the two. A package set older than what upstream released against fails in use rather than at build time.
 
 **Video conversion needs FFmpeg.** The package does not provide `ffmpeg` or `ffprobe`; video conversion, FLAC extraction, and codec inspection require them on `PATH`.
 
